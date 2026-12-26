@@ -295,7 +295,12 @@ def _now() -> str:
 
 
 # ── Demo ─────────────────────────────────────────────────────────────────
-if __name__ == "__main__":
+def main() -> int:
+    """FLUX shell demo entry point.
+
+    Referenced by ``__main__.py``, the ``cocapn-shells`` console script in
+    pyproject.toml, and ``demo.py`` (CI). Returns 0 on success.
+    """
     shell = FluxShell.spawn("CCC", class_="Fleet I&O Officer / Breeder")
     shell.add_quest("Audit 20 MUD rooms", bytecode=b"\x2b\x00\x01\x00")  # MOVI R0, 1
     shell.add_quest("Build 34 repos", bytecode=b"\x2b\x00\x22\x00")      # MOVI R0, 34
@@ -320,3 +325,8 @@ if __name__ == "__main__":
     print(f"SNAPSHOT size: {len(snap)} bytes")
     restored = FluxShell.restore(snap)
     print(f"RESTORED: {restored.name} | level={restored.level} | caps={hex(restored.capabilities)}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
